@@ -1,0 +1,44 @@
+{
+  "name": "imovies",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.js",
+    "start": "node server/local.js",
+    "seed": "node server/seed-mongo.js",
+    "test:production": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.9.4",
+    "lucide-react": "^0.545.0",
+    "framer-motion": "^12.23.24",
+    "react-hot-toast": "^2.6.0",
+    "axios": "^1.12.2",
+    "jspdf": "^3.0.3",
+    "qrcode": "^1.5.4",
+    "recharts": "^3.2.1",
+    "bcryptjs": "^3.0.2",
+    "jose": "^6.1.0",
+    "express": "^5.1.0",
+    "mongoose": "^8.19.1",
+    "helmet": "^8.1.0",
+    "express-rate-limit": "^8.1.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3"
+  },
+  "devDependencies": {
+    "vite": "^7.1.9",
+    "@vitejs/plugin-react": "^5.0.4",
+    "esbuild": "^0.25.10",
+    "tailwindcss": "^4.1.13",
+    "@tailwindcss/vite": "^4.1.13"
+  },
+  "engines": {
+    "node": ">=22.12.0 <25"
+  }
+}

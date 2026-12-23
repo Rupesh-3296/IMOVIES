@@ -1,0 +1,5 @@
+import {createApi} from './api.js';
+import {D1Store} from './store.js';
+import {assets} from './generated-assets.js';
+const mime={'html':'text/html; charset=utf-8','js':'text/javascript; charset=utf-8','css':'text/css; charset=utf-8','png':'image/png','jpg':'image/jpeg','svg':'image/svg+xml','webp':'image/webp','woff2':'font/woff2'};
+export default {async fetch(req,env){const url=new URL(req.url);if(url.pathname.startsWith('/api/')){if(!env.DB||!env.JWT_SECRET)return Response.json({message:'Server environment not configured.'},{status:503});return createApi(new D1Store(env.DB),env)(req)}const asset=assets[url.pathname]||(!url.pathname.includes('.')?assets['/index.html']:null);if(!asset)return new Response('Not found',{status:404});const [ext,data]=asset;const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));return new Response(bytes,{headers:{'Content-Type':mime[ext]||'application/octet-stream','Cache-Control':ext==='html'?'no-cache':'public, max-age=3600','X-Content-Type-Options':'nosniff'}})}};

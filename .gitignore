@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+*.sqlite
+.wrangler/
+server/generated-assets.js
+*.log
+.env.*
+!.env.example
+.openai/
+*.pem
+*.key
+.DS_Store

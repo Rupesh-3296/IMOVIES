@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {bestSeats,matchesMovie,searchFilms,toggleSaved,recommendFilms,availableDates} from '../src/experience.js';
+import {indianFilms} from '../server/films.js';
+test('instant search searches title, genres, cast and dubbed languages',()=>{const m=indianFilms();assert.equal(searchFilms(m,'vrush')[0].title,'Vrushakarma');assert.ok(searchFilms(m,'naga chaitanya').some(x=>x.title==='Vrushakarma'));assert.ok(matchesMovie(m.find(x=>x.title==='Ramayana'),'telugu action'));assert.equal(searchFilms(m,'nonsense').length,0)});
+test('saved films and recommendations exclude already saved and upcoming films',()=>{const m=indianFilms(),id=m[0].id;assert.deepEqual(toggleSaved([],id),[id]);assert.deepEqual(toggleSaved([id],id),[]);const r=recommendFilms(m,[id]);assert.ok(r.length);assert.ok(r.every(x=>x.id!==id&&!x.upcoming));});
+test('smart seats only return unoccupied selected categories; do not split groups unless necessary',()=>{let a=bestSeats(['E4','E5','E6','E7'],3,'Gold');assert.equal(a.length,3);assert.ok(a.every(x=>'CDE'.includes(x[0])&&!['E4','E5','E6','E7'].includes(x)));assert.ok(a.every(x=>x[0]===a[0][0]));assert.deepEqual(bestSeats(Array.from({length:20},(_,i)=>(i<10?'A':'B')+(i%10+1)),2,'Silver'),[]);assert.equal(bestSeats([],8,'Any').length,8);assert.deepEqual(bestSeats([],9,'Any'),[])});
+test('quick booking only exposes dates with available seats in appropriate city',()=>{const dates=['2026-12-23','2026-12-24'];assert.deepEqual(availableDates([{movieId:'m',theatreId:'t',date:dates[0],available:0},{movieId:'m',theatreId:'t',date:dates[1],available:2}], 'm',[{id:'t',city:'Kochi'}],'Kochi',dates),[dates[1]])});
